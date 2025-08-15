@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Scanner & Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        #reader {
+            width: 300px;
+            margin: 20px auto;
+        }
+
+        #scan-result {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #006400;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        #qr-code {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📷 QR Code Scanner & Generator</h1>
+
+    <!-- Scanner Section -->
+    <section>
+        <h2>Scan a QR Code</h2>
+        <div id="reader"></div>
+        <p id="scan-result">Scan a QR code to see the result here</p>
+    </section>
+
+    <hr>
+
+    <!-- Generator Section -->
+    <section>
+        <h2>Create a QR Code</h2>
+        <input type="text" id="qr-text" placeholder="Enter text or URL">
+        <button onclick="generateQR()">Generate QR Code</button>
+        <div id="qr-code"></div>
+    </section>
+
+    <!-- QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <!-- QR Generator Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+    <script>
+        // SCANNER FUNCTIONALITY
+        function onScanSuccess(decodedText, decodedResult) {
+            document.getElementById("scan-result").innerText = `✅ QR Code Data: ${decodedText}`;
+            console.log(`Scan result: ${decodedText}`, decodedResult);
+        }
+
+        function onScanError(errorMessage) {
+            console.warn(`Scan error: ${errorMessage}`);
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader",
+            { fps: 10, qrbox: 250 }
+        );
+        html5QrcodeScanner.render(onScanSuccess, onScanError);
+
+        // GENERATOR FUNCTIONALITY
+        function generateQR() {
+            let qrText = document.getElementById("qr-text").value.trim();
+            let qrContainer = document.getElementById("qr-code");
+
+            qrContainer.innerHTML = ""; // Clear previous QR
+
+            if (qrText === "") {
+                alert("Please enter text or URL to generate a QR code");
+                return;
+            }
+
+            new QRCode(qrContainer, {
+                text: qrText,
+                width: 200,
+                height: 200
+            });
+        }
+    </script>
+</body>
+</html>
